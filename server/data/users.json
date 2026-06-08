@@ -1,0 +1,255 @@
+{
+  "teachers": [
+    {
+      "id": "1777946402455",
+      "name": "陈九",
+      "email": "chenjiu@school.com",
+      "password": "123456",
+      "phone": "13800138001",
+      "subject": "语文",
+      "createdAt": "2026-05-01T10:00:00.000Z"
+    },
+    {
+      "id": "1777946525052",
+      "name": "张雨",
+      "email": "zhangyu@school.com",
+      "password": "123456",
+      "phone": "13800138002",
+      "subject": "数学",
+      "createdAt": "2026-05-01T10:00:00.000Z"
+    },
+    {
+      "id": "1777946642585",
+      "name": "吴梦",
+      "email": "wumeng@school.com",
+      "password": "123456",
+      "phone": "13800138003",
+      "subject": "英语",
+      "createdAt": "2026-05-01T10:00:00.000Z"
+    },
+    {
+      "id": "1776420233899",
+      "name": "李从和",
+      "email": "liconghe@school.com",
+      "password": "123456",
+      "phone": "13800138004",
+      "subject": "物理",
+      "createdAt": "2026-05-01T10:00:00.000Z"
+    },
+    {
+      "id": "1779112393282",
+      "name": "李丛丛",
+      "username": "licongcong",
+      "password": "123456",
+      "role": "teacher"
+    }
+  ],
+  "students": [
+    {
+      "id": "1777946403988",
+      "studentId": "20210001",
+      "name": "张三",
+      "email": "zhangsan@school.com",
+      "password": "123456",
+      "phone": "13900139001",
+      "classIds": [
+        "1776420272736",
+        "1777910829608"
+      ],
+      "createdAt": "2026-05-01T10:00:00.000Z"
+    },
+    {
+      "id": "1777946404001",
+      "studentId": "20210002",
+      "name": "李四",
+      "email": "lisi@school.com",
+      "password": "123456",
+      "phone": "13900139002",
+      "classIds": [
+        "1776420272736",
+        "1777946552221"
+      ],
+      "createdAt": "2026-05-01T10:00:00.000Z"
+    },
+    {
+      "id": "1777946404002",
+      "studentId": "20210003",
+      "name": "王五",
+      "email": "wangwu@school.com",
+      "password": "123456",
+      "phone": "13900139003",
+      "classIds": [
+        "1777946429777"
+      ],
+      "createdAt": "2026-05-01T10:00:00.000Z"
+    },
+    {
+      "id": "1777946404003",
+      "studentId": "20210004",
+      "name": "赵六",
+      "email": "zhaoliu@school.com",
+      "password": "123456",
+      "phone": "13900139004",
+      "classIds": [
+        "1777958546267"
+      ],
+      "createdAt": "2026-05-01T10:00:00.000Z"
+    },
+    {
+      "id": "1777946404004",
+      "studentId": "20210005",
+      "name": "钱七",
+      "email": "qianqi@school.com",
+      "password": "123456",
+      "phone": "13900139005",
+      "classIds": [
+        "1777958448454"
+      ],
+      "createdAt": "2026-05-01T10:00:00.000Z"
+    },
+    {
+      "id": "1777946404005",
+      "studentId": "20210006",
+      "name": "孙八",
+      "email": "sunba@school.com",
+      "password": "123456",
+      "phone": "13900139006",
+      "classIds": [
+        "1777957183554"
+      ],
+      "createdAt": "2026-05-01T10:00:00.000Z"
+    },
+    {
+      "id": "1777946404006",
+      "studentId": "20210007",
+      "name": "周九",
+      "email": "zhoujiu@school.com",
+      "password": "123456",
+      "phone": "13900139007",
+      "classIds": [
+        "1777946552221"
+      ],
+      "createdAt": "2026-05-01T10:00:00.000Z"
+    },
+    {
+      "id": "1777946404007",
+      "studentId": "20210008",
+      "name": "吴十",
+      "email": "wushi@school.com",
+      "password": "123456",
+      "phone": "13900139008",
+      "classIds": [
+        "1777946429777",
+        "1777910829608"
+      ],
+      "createdAt": "2026-05-01T10:00:00.000Z"
+    }
+  ],
+  "users": [
+    {
+      "id": "admin",
+      "username": "admin",
+      "password": "admin123",
+      "role": "admin"
+    },
+    {
+      "id": "1777946402455",
+      "username": "chenjiu",
+      "password": "123456",
+      "role": "teacher",
+      "name": "陈九"
+    },
+    {
+      "id": "1777946525052",
+      "username": "zhangyu",
+      "password": "123456",
+      "role": "teacher",
+      "name": "张雨"
+    },
+    {
+      "id": "1777946642585",
+      "username": "wumeng",
+      "password": "123456",
+      "role": "teacher",
+      "name": "吴梦"
+    },
+    {
+      "id": "1776420233899",
+      "username": "liconghe",
+      "password": "123456",
+      "role": "teacher",
+      "name": "李从和"
+    },
+    {
+      "id": "1777946403988",
+      "username": "zhangsan",
+      "password": "123456",
+      "role": "student",
+      "name": "张三",
+      "studentId": "20210001"
+    },
+    {
+      "id": "1777946404001",
+      "username": "lisi",
+      "password": "123456",
+      "role": "student",
+      "name": "李四",
+      "studentId": "20210002"
+    },
+    {
+      "id": "1777946404002",
+      "username": "wangwu",
+      "password": "123456",
+      "role": "student",
+      "name": "王五",
+      "studentId": "20210003"
+    },
+    {
+      "id": "1777946404003",
+      "username": "zhaoliu",
+      "password": "123456",
+      "role": "student",
+      "name": "赵六",
+      "studentId": "20210004"
+    },
+    {
+      "id": "1777946404004",
+      "username": "qianqi",
+      "password": "123456",
+      "role": "student",
+      "name": "钱七",
+      "studentId": "20210005"
+    },
+    {
+      "id": "1777946404005",
+      "username": "sunba",
+      "password": "123456",
+      "role": "student",
+      "name": "孙八",
+      "studentId": "20210006"
+    },
+    {
+      "id": "1777946404006",
+      "username": "zhoujiu",
+      "password": "123456",
+      "role": "student",
+      "name": "周九",
+      "studentId": "20210007"
+    },
+    {
+      "id": "1777946404007",
+      "username": "wushi",
+      "password": "123456",
+      "role": "student",
+      "name": "吴十",
+      "studentId": "20210008"
+    },
+    {
+      "id": "1779112393282",
+      "username": "licongcong",
+      "password": "123456",
+      "role": "teacher",
+      "name": "李丛丛"
+    }
+  ]
+}

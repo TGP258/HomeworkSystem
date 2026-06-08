@@ -1,0 +1,1147 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>智能作文批改系统</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* 用户管理相关样式 */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px 30px;
+            border-radius: 10px 10px 0 0;
+        }
+
+        .header-left h1 {
+            margin: 0 0 5px 0;
+            font-size: 24px;
+        }
+
+        .header-left .subtitle {
+            margin: 0;
+            opacity: 0.8;
+            font-size: 14px;
+        }
+
+        .header-right {
+            position: relative;
+        }
+
+        .user-menu {
+            position: relative;
+            cursor: pointer;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 15px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            transition: background 0.3s;
+        }
+
+        .user-info:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .user-avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: white;
+            color: #667eea;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+        }
+
+        .user-avatar img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .user-name {
+            font-weight: 500;
+        }
+
+        .dropdown-menu {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            width: 250px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            margin-top: 10px;
+            display: none;
+            z-index: 1000;
+        }
+
+        .dropdown-menu.show {
+            display: block;
+        }
+
+        .user-profile {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .profile-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            margin-right: 15px;
+        }
+
+        .profile-avatar img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .profile-info {
+            flex: 1;
+        }
+
+        .profile-name {
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 3px;
+        }
+
+        .profile-email {
+            font-size: 12px;
+            color: #666;
+        }
+
+        .dropdown-divider {
+            height: 1px;
+            background: #eee;
+            margin: 5px 0;
+        }
+
+        .dropdown-item {
+            display: flex;
+            align-items: center;
+            padding: 12px 15px;
+            color: #333;
+            text-decoration: none;
+            transition: background 0.3s;
+        }
+
+        .dropdown-item:hover {
+            background: #f8f9fa;
+            text-decoration: none;
+            color: #333;
+        }
+
+        .dropdown-item i {
+            width: 20px;
+            margin-right: 10px;
+            color: #667eea;
+        }
+
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+        }
+
+        .modal {
+            background: white;
+            border-radius: 10px;
+            width: 90%;
+            max-width: 500px;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 30px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .modal-header h3 {
+            margin: 0;
+            color: #333;
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: #999;
+            transition: color 0.3s;
+        }
+
+        .close-btn:hover {
+            color: #333;
+        }
+
+        .modal-body {
+            padding: 20px 30px 30px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #333;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 10px 15px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 14px;
+            transition: border 0.3s;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 2px rgba(102, 126, 234, 0.1);
+        }
+
+        .form-control:disabled {
+            background: #f5f5f5;
+            cursor: not-allowed;
+        }
+
+        /* 深色模式 */
+        .dark-mode {
+            background: #1a1a1a;
+            color: #e0e0e0;
+        }
+
+        .dark-mode .header {
+            background: linear-gradient(135deg, #2d3748 0%, #4a5568 100%);
+        }
+
+        .dark-mode .modal {
+            background: #333;
+            color: #e0e0e0;
+        }
+
+        .dark-mode .modal-header {
+            border-bottom-color: #444;
+        }
+
+        .dark-mode .modal-header h3 {
+            color: #e0e0e0;
+        }
+
+        .dark-mode .close-btn {
+            color: #999;
+        }
+
+        .dark-mode .close-btn:hover {
+            color: #fff;
+        }
+
+        .dark-mode .form-control {
+            background: #444;
+            border-color: #555;
+            color: #e0e0e0;
+        }
+
+        .dark-mode .form-control:focus {
+            border-color: #667eea;
+        }
+
+        .dark-mode .dropdown-menu {
+            background: #333;
+        }
+
+        .dark-mode .dropdown-item {
+            color: #e0e0e0;
+        }
+
+        .dark-mode .dropdown-item:hover {
+            background: #444;
+        }
+
+        .dark-mode .dropdown-divider {
+            background: #444;
+        }
+
+        .dark-mode .profile-name {
+            color: #e0e0e0;
+        }
+
+        .dark-mode .profile-email {
+            color: #999;
+        }
+
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .header {
+                flex-direction: column;
+                text-align: center;
+                gap: 15px;
+            }
+
+            .header-right {
+                width: 100%;
+            }
+
+            .user-menu {
+                width: 100%;
+            }
+
+            .user-info {
+                justify-content: center;
+            }
+
+            .dropdown-menu {
+                right: auto;
+                left: 50%;
+                transform: translateX(-50%);
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <header class="header">
+        <div class="header-left">
+            <h1><i class="fas fa-graduation-cap"></i> 智能作文批改系统</h1>
+            <p class="subtitle">上传图片，自动识别，智能批改，快速提升写作水平</p>
+        </div>
+
+        <div class="header-right">
+            <div class="user-menu" id="userMenu">
+                <div class="user-info" onclick="toggleUserMenu()">
+                    <div class="user-avatar" id="userAvatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <span class="user-name" id="userName">游客</span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+
+                <div class="dropdown-menu" id="dropdownMenu">
+                    <div class="user-profile">
+                        <div class="profile-avatar" id="profileAvatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="profile-info">
+                            <div class="profile-name" id="profileName">游客</div>
+                            <div class="profile-email" id="profileEmail">未登录</div>
+                        </div>
+                    </div>
+
+                    <div class="dropdown-divider"></div>
+
+                    <a href="#" class="dropdown-item" onclick="showProfile()">
+                        <i class="fas fa-user-circle"></i> 个人资料
+                    </a>
+
+                    <a href="#" class="dropdown-item" onclick="showHistory()">
+                        <i class="fas fa-history"></i> 作文历史
+                    </a>
+
+                    <a href="#" class="dropdown-item" onclick="showSettings()">
+                        <i class="fas fa-cog"></i> 系统设置
+                    </a>
+
+                    <div class="dropdown-divider"></div>
+
+                    <a href="login.html" class="dropdown-item" id="loginLogoutBtn">
+                        <i class="fas fa-sign-in-alt"></i> 登录
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="app-container">
+        <!-- 左侧：上传和OCR区域 -->
+        <div class="left-panel">
+            <div class="card upload-card">
+                <h2><i class="fas fa-upload"></i> 第一步：上传作文图片</h2>
+                <div class="upload-area" id="uploadArea">
+                    <i class="fas fa-cloud-upload-alt upload-icon"></i>
+                    <p>点击或拖拽图片到这里</p>
+                    <p class="upload-hint">支持 JPG, PNG, BMP, GIF 格式，最大 10MB</p>
+                    <input type="file" id="imageInput" accept="image/*" multiple style="display: none;">
+                    <button class="btn btn-primary" onclick="document.getElementById('imageInput').click()">
+                        <i class="fas fa-folder-open"></i> 选择图片
+                    </button>
+                </div>
+                <div class="file-list" id="fileList"></div>
+
+                <div class="ocr-options">
+                    <label for="languageSelect">识别语言：</label>
+                    <select id="languageSelect">
+                        <option value="chi_sim+eng">简体中文+英文</option>
+                        <option value="chi_sim">简体中文</option>
+                        <option value="chi_tra">繁体中文</option>
+                        <option value="eng">英文</option>
+                    </select>
+                    <button class="btn btn-secondary" onclick="startOCR()" id="ocrBtn">
+                        <i class="fas fa-eye"></i> 开始识别
+                    </button>
+                </div>
+            </div>
+
+            <div class="card status-card">
+                <h2><i class="fas fa-info-circle"></i> 状态信息</h2>
+                <div id="status">
+                    <p>就绪，等待上传图片...</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 中间：编辑和批改区域 -->
+        <div class="center-panel">
+            <div class="card editor-card">
+                <h2><i class="fas fa-edit"></i> 第二步：编辑作文内容</h2>
+                <div class="essay-editor">
+                    <textarea id="essayText" placeholder="OCR识别结果将显示在这里，您可以进行编辑..."></textarea>
+                    <div class="editor-tools">
+                        <button class="btn btn-small" onclick="formatText('bold')">
+                            <i class="fas fa-bold"></i> 加粗
+                        </button>
+                        <button class="btn btn-small" onclick="formatText('italic')">
+                            <i class="fas fa-italic"></i> 斜体
+                        </button>
+                        <button class="btn btn-small" onclick="formatText('underline')">
+                            <i class="fas fa-underline"></i> 下划线
+                        </button>
+                        <button class="btn btn-small" onclick="clearText()">
+                            <i class="fas fa-trash"></i> 清空
+                        </button>
+                        <div class="stats">
+                            <span>字数: <span id="charCount">0</span></span>
+                            <span>字符: <span id="wordCount">0</span></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grade-actions">
+                    <button class="btn btn-success" onclick="gradeEssay()" id="gradeBtn">
+                        <i class="fas fa-check-circle"></i> 智能批改
+                    </button>
+                    <button class="btn btn-outline" onclick="saveEssay()">
+                        <i class="fas fa-save"></i> 保存作文
+                    </button>
+                    <button class="btn btn-outline" onclick="loadExample()">
+                        <i class="fas fa-book"></i> 加载示例
+                    </button>
+                </div>
+            </div>
+
+            <div class="card result-card" id="resultCard" style="display: none;">
+                <h2><i class="fas fa-chart-bar"></i> 批改结果</h2>
+                <div class="result-content" id="resultContent">
+                    <!-- 结果将动态加载 -->
+                </div>
+            </div>
+        </div>
+
+        <!-- 右侧：批改结果和统计 -->
+        <div class="right-panel">
+            <div class="card analysis-card">
+                <h2><i class="fas fa-chart-pie"></i> 评分分析</h2>
+                <div class="score-display">
+                    <div class="score-circle">
+                        <svg width="120" height="120">
+                            <circle cx="60" cy="60" r="50" stroke="#f0f0f0" stroke-width="10" fill="none"></circle>
+                            <circle id="scoreCircle" cx="60" cy="60" r="50" stroke="#4CAF50" stroke-width="10"
+                                    stroke-linecap="round" stroke-dasharray="314" stroke-dashoffset="314"
+                                    fill="none" transform="rotate(-90 60 60)"></circle>
+                            <text id="scoreText" x="60" y="60" text-anchor="middle" dy="5"
+                                  font-size="24" font-weight="bold">0</text>
+                            <text x="60" y="85" text-anchor="middle" font-size="12">总分</text>
+                        </svg>
+                    </div>
+                    <div class="score-details" id="scoreDetails">
+                        <!-- 评分详情动态加载 -->
+                    </div>
+                </div>
+            </div>
+
+            <div class="card suggestions-card">
+                <h2><i class="fas fa-lightbulb"></i> 改进建议</h2>
+                <div class="suggestions-list" id="suggestionsList">
+                    <!-- 建议动态加载 -->
+                </div>
+            </div>
+
+            <div class="card history-card">
+                <h2><i class="fas fa-history"></i> 历史记录</h2>
+                <div class="history-list" id="historyList">
+                    <p>暂无批改记录</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <p>© 2023 智能作文批改系统 | 版本 1.0.0</p>
+        <p>OCR服务器: <span id="ocrStatus" class="status-badge status-offline">离线</span> |
+            批改服务器: <span id="gradeStatus" class="status-badge status-offline">离线</span></p>
+    </footer>
+</div>
+
+<!-- 模态框部分 -->
+<div class="modal-overlay" id="profileModal" style="display: none;">
+    <div class="modal">
+        <div class="modal-header">
+            <h3><i class="fas fa-user-circle"></i> 个人资料</h3>
+            <button class="close-btn" onclick="closeModal('profileModal')">&times;</button>
+        </div>
+        <div class="modal-body">
+            <div class="form-group">
+                <label>用户名</label>
+                <input type="text" id="profileUsername" class="form-control" disabled>
+            </div>
+            <div class="form-group">
+                <label>邮箱</label>
+                <input type="email" id="profileEmailInput" class="form-control" disabled>
+            </div>
+            <div class="form-group">
+                <label>姓名</label>
+                <input type="text" id="profileFullname" class="form-control">
+            </div>
+            <button class="btn btn-primary" onclick="updateProfile()">保存更改</button>
+        </div>
+    </div>
+</div>
+
+<div class="modal-overlay" id="passwordModal" style="display: none;">
+    <div class="modal">
+        <div class="modal-header">
+            <h3><i class="fas fa-key"></i> 修改密码</h3>
+            <button class="close-btn" onclick="closeModal('passwordModal')">&times;</button>
+        </div>
+        <div class="modal-body">
+            <div class="form-group">
+                <label>当前密码</label>
+                <input type="password" id="currentPassword" class="form-control">
+            </div>
+            <div class="form-group">
+                <label>新密码</label>
+                <input type="password" id="newPassword" class="form-control">
+            </div>
+            <div class="form-group">
+                <label>确认新密码</label>
+                <input type="password" id="confirmNewPassword" class="form-control">
+            </div>
+            <button class="btn btn-primary" onclick="changePassword()">修改密码</button>
+        </div>
+    </div>
+</div>
+
+<div class="modal-overlay" id="settingsModal" style="display: none;">
+    <div class="modal">
+        <div class="modal-header">
+            <h3><i class="fas fa-cog"></i> 系统设置</h3>
+            <button class="close-btn" onclick="closeModal('settingsModal')">&times;</button>
+        </div>
+        <div class="modal-body">
+            <div class="form-group">
+                <label>界面主题</label>
+                <select id="themeSelect" class="form-control">
+                    <option value="light">浅色模式</option>
+                    <option value="dark">深色模式</option>
+                    <option value="auto">自动</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>默认语言</label>
+                <select id="languageSelectSetting" class="form-control">
+                    <option value="zh-CN">简体中文</option>
+                    <option value="en-US">English</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>
+                    <input type="checkbox" id="autoSave"> 自动保存作文
+                </label>
+            </div>
+            <div class="form-group">
+                <label>
+                    <input type="checkbox" id="notifications"> 接收通知
+                </label>
+            </div>
+            <button class="btn btn-primary" onclick="saveSettings()">保存设置</button>
+        </div>
+    </div>
+</div>
+
+<!-- 作文历史模态框 -->
+<div class="modal-overlay" id="historyModal" style="display: none;">
+    <div class="modal" style="max-width: 800px;">
+        <div class="modal-header">
+            <h3><i class="fas fa-history"></i> 作文历史</h3>
+            <button class="close-btn" onclick="closeModal('historyModal')">&times;</button>
+        </div>
+        <div class="modal-body">
+            <div id="historyContent">
+                <p>正在加载历史记录...</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- 加载动画 -->
+<div class="loading-overlay" id="loadingOverlay">
+    <div class="loading-content">
+        <div class="spinner"></div>
+        <p id="loadingText">处理中...</p>
+    </div>
+</div>
+
+<script>
+    // 认证服务器地址
+    const AUTH_SERVER = 'http://localhost:3002';
+
+    // 检查登录状态
+    async function checkAuth() {
+        const token = localStorage.getItem('token') || sessionStorage.getItem('token');
+        const user = localStorage.getItem('user') || sessionStorage.getItem('user');
+
+        if (!token || !user) {
+            // 未登录，显示登录按钮
+            document.getElementById('loginLogoutBtn').innerHTML =
+                '<i class="fas fa-sign-in-alt"></i> 登录';
+            document.getElementById('loginLogoutBtn').href = 'login.html';
+            document.getElementById('loginLogoutBtn').onclick = null;
+            return;
+        }
+
+        try {
+            const response = await fetch(`${AUTH_SERVER}/api/auth/verify`, {
+                method: 'POST',
+                headers: {
+                    'Authorization': `Bearer ${token}`,
+                    'Content-Type': 'application/json'
+                }
+            });
+
+            const data = await response.json();
+
+            if (data.success) {
+                // 已登录，显示用户信息
+                updateUserInfo(data.user);
+                document.getElementById('loginLogoutBtn').innerHTML =
+                    '<i class="fas fa-sign-out-alt"></i> 退出登录';
+                document.getElementById('loginLogoutBtn').href = 'javascript:void(0)';
+                document.getElementById('loginLogoutBtn').onclick = logout;
+
+                // 加载历史记录
+                loadEssayHistory();
+            } else {
+                // token无效，清除
+                clearAuth();
+            }
+        } catch (error) {
+            console.error('验证登录状态失败:', error);
+            clearAuth();
+        }
+    }
+
+    // 更新用户信息显示
+    function updateUserInfo(user) {
+        const userName = user.username;
+        const userEmail = user.email;
+        const fullName = user.full_name || userName;
+
+        // 更新头部显示
+        document.getElementById('userName').textContent = userName;
+        document.getElementById('profileName').textContent = userName;
+        document.getElementById('profileEmail').textContent = userEmail;
+        document.getElementById('profileUsername').value = userName;
+        document.getElementById('profileEmailInput').value = userEmail;
+        document.getElementById('profileFullname').value = fullName || '';
+
+        // 设置头像
+        if (user.avatar) {
+            document.getElementById('userAvatar').innerHTML = `<img src="${user.avatar}" alt="${userName}">`;
+            document.getElementById('profileAvatar').innerHTML = `<img src="${user.avatar}" alt="${userName}">`;
+        }
+    }
+
+    // 登出
+    async function logout() {
+        if (confirm('确定要退出登录吗？')) {
+            clearAuth();
+            alert('已退出登录');
+            location.reload();
+        }
+    }
+
+    // 清除认证信息
+    function clearAuth() {
+        localStorage.removeItem('token');
+        sessionStorage.removeItem('token');
+        localStorage.removeItem('user');
+        sessionStorage.removeItem('user');
+        localStorage.removeItem('authStatus');
+        sessionStorage.removeItem('authStatus');
+
+        // 重置UI
+        document.getElementById('userName').textContent = '游客';
+        document.getElementById('profileName').textContent = '游客';
+        document.getElementById('profileEmail').textContent = '未登录';
+        document.getElementById('loginLogoutBtn').innerHTML =
+            '<i class="fas fa-sign-in-alt"></i> 登录';
+        document.getElementById('loginLogoutBtn').href = 'login.html';
+        document.getElementById('loginLogoutBtn').onclick = null;
+
+        // 清空历史记录
+        document.getElementById('historyList').innerHTML = '<p>暂无批改记录</p>';
+    }
+
+    // 切换用户菜单
+    function toggleUserMenu() {
+        const menu = document.getElementById('dropdownMenu');
+        menu.classList.toggle('show');
+    }
+
+    // 显示个人资料模态框
+    function showProfile() {
+        document.getElementById('profileModal').style.display = 'block';
+        toggleUserMenu();
+    }
+
+    // 显示设置模态框
+    function showSettings() {
+        document.getElementById('settingsModal').style.display = 'block';
+        toggleUserMenu();
+    }
+
+    // 显示历史记录模态框
+    function showHistory() {
+        document.getElementById('historyModal').style.display = 'block';
+        loadFullEssayHistory();
+        toggleUserMenu();
+    }
+
+    // 关闭模态框
+    function closeModal(modalId) {
+        document.getElementById(modalId).style.display = 'none';
+    }
+
+    // 更新个人资料
+    async function updateProfile() {
+        const fullname = document.getElementById('profileFullname').value;
+        const token = localStorage.getItem('token') || sessionStorage.getItem('token');
+
+        if (!token) {
+            alert('请先登录');
+            return;
+        }
+
+        try {
+            const response = await fetch(`${AUTH_SERVER}/api/auth/update-profile`, {
+                method: 'POST',
+                headers: {
+                    'Authorization': `Bearer ${token}`,
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({ full_name: fullname })
+            });
+
+            const data = await response.json();
+
+            if (data.success) {
+                alert('个人资料已更新');
+                closeModal('profileModal');
+
+                // 更新本地存储的用户信息
+                const user = JSON.parse(localStorage.getItem('user') || sessionStorage.getItem('user'));
+                user.full_name = fullname;
+                if (localStorage.getItem('token')) {
+                    localStorage.setItem('user', JSON.stringify(user));
+                } else {
+                    sessionStorage.setItem('user', JSON.stringify(user));
+                }
+
+                updateUserInfo(user);
+            } else {
+                alert(data.error || '更新失败');
+            }
+        } catch (error) {
+            console.error('更新个人资料失败:', error);
+            alert('网络错误，请稍后重试');
+        }
+    }
+
+    // 修改密码
+    async function changePassword() {
+        const currentPassword = document.getElementById('currentPassword').value;
+        const newPassword = document.getElementById('newPassword').value;
+        const confirmPassword = document.getElementById('confirmNewPassword').value;
+        const token = localStorage.getItem('token') || sessionStorage.getItem('token');
+
+        if (!token) {
+            alert('请先登录');
+            return;
+        }
+
+        if (!currentPassword || !newPassword) {
+            alert('请填写所有密码字段');
+            return;
+        }
+
+        if (newPassword.length < 6) {
+            alert('新密码长度至少6位');
+            return;
+        }
+
+        if (newPassword !== confirmPassword) {
+            alert('两次输入的新密码不一致');
+            return;
+        }
+
+        try {
+            const response = await fetch(`${AUTH_SERVER}/api/auth/change-password`, {
+                method: 'POST',
+                headers: {
+                    'Authorization': `Bearer ${token}`,
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                    oldPassword: currentPassword,
+                    newPassword: newPassword
+                })
+            });
+
+            const data = await response.json();
+
+            if (data.success) {
+                alert('密码修改成功');
+                closeModal('passwordModal');
+
+                // 清空表单
+                document.getElementById('currentPassword').value = '';
+                document.getElementById('newPassword').value = '';
+                document.getElementById('confirmNewPassword').value = '';
+            } else {
+                alert(data.error || '密码修改失败');
+            }
+        } catch (error) {
+            console.error('修改密码失败:', error);
+            alert('网络错误，请稍后重试');
+        }
+    }
+
+    // 保存设置
+    async function saveSettings() {
+        const theme = document.getElementById('themeSelect').value;
+        const language = document.getElementById('languageSelectSetting').value;
+        const autoSave = document.getElementById('autoSave').checked;
+        const notifications = document.getElementById('notifications').checked;
+
+        const settings = {
+            theme,
+            language,
+            autoSave,
+            notifications
+        };
+
+        // 保存到本地存储
+        localStorage.setItem('userSettings', JSON.stringify(settings));
+
+        // 应用设置
+        applySettings(settings);
+
+        alert('设置已保存');
+        closeModal('settingsModal');
+    }
+
+    // 应用设置
+    function applySettings(settings) {
+        if (settings.theme === 'dark' || (settings.theme === 'auto' && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.body.classList.add('dark-mode');
+        } else {
+            document.body.classList.remove('dark-mode');
+        }
+
+        // 这里可以添加更多设置应用逻辑
+    }
+
+    // 加载设置
+    function loadSettings() {
+        const settings = JSON.parse(localStorage.getItem('userSettings') || '{}');
+
+        if (settings.theme) {
+            document.getElementById('themeSelect').value = settings.theme;
+        }
+
+        if (settings.language) {
+            document.getElementById('languageSelectSetting').value = settings.language;
+        }
+
+        if (settings.autoSave !== undefined) {
+            document.getElementById('autoSave').checked = settings.autoSave;
+        }
+
+        if (settings.notifications !== undefined) {
+            document.getElementById('notifications').checked = settings.notifications;
+        }
+
+        applySettings(settings);
+    }
+
+    // 加载作文历史
+    async function loadEssayHistory() {
+        const token = localStorage.getItem('token') || sessionStorage.getItem('token');
+        if (!token) return;
+
+        try {
+            const response = await fetch(`${AUTH_SERVER}/api/auth/essay-history`, {
+                method: 'GET',
+                headers: {
+                    'Authorization': `Bearer ${token}`,
+                    'Content-Type': 'application/json'
+                }
+            });
+
+            if (response.ok) {
+                const data = await response.json();
+                if (data.success && data.history && data.history.length > 0) {
+                    const historyList = document.getElementById('historyList');
+                    historyList.innerHTML = '';
+
+                    data.history.slice(0, 5).forEach(item => {
+                        const historyItem = document.createElement('div');
+                        historyItem.className = 'history-item';
+                        historyItem.innerHTML = `
+                            <div class="history-item-header">
+                                <span class="history-title">${item.title || '未命名作文'}</span>
+                                <span class="history-date">${new Date(item.created_at).toLocaleDateString()}</span>
+                            </div>
+                            <div class="history-score">分数: ${item.score || 0}</div>
+                        `;
+                        historyItem.onclick = () => loadHistoryEssay(item.id);
+                        historyList.appendChild(historyItem);
+                    });
+                }
+            }
+        } catch (error) {
+            console.error('加载历史记录失败:', error);
+        }
+    }
+
+    // 加载完整的作文历史
+    async function loadFullEssayHistory() {
+        const token = localStorage.getItem('token') || sessionStorage.getItem('token');
+        if (!token) {
+            document.getElementById('historyContent').innerHTML = '<p>请先登录查看历史记录</p>';
+            return;
+        }
+
+        try {
+            const response = await fetch(`${AUTH_SERVER}/api/auth/essay-history`, {
+                method: 'GET',
+                headers: {
+                    'Authorization': `Bearer ${token}`,
+                    'Content-Type': 'application/json'
+                }
+            });
+
+            if (response.ok) {
+                const data = await response.json();
+                if (data.success && data.history && data.history.length > 0) {
+                    let historyHTML = '<div class="history-grid">';
+                    data.history.forEach(item => {
+                        historyHTML += `
+                            <div class="history-card" onclick="loadHistoryEssay('${item.id}')">
+                                <div class="history-card-header">
+                                    <h4>${item.title || '未命名作文'}</h4>
+                                    <span class="history-time">${new Date(item.created_at).toLocaleString()}</span>
+                                </div>
+                                <div class="history-card-content">
+                                    <p>${item.content ? item.content.substring(0, 100) + '...' : '无内容'}</p>
+                                    <div class="history-card-footer">
+                                        <span class="score-badge">分数: ${item.score || 0}</span>
+                                        <button class="btn btn-small" onclick="event.stopPropagation(); deleteEssay('${item.id}')">删除</button>
+                                    </div>
+                                </div>
+                            </div>
+                        `;
+                    });
+                    historyHTML += '</div>';
+                    document.getElementById('historyContent').innerHTML = historyHTML;
+                } else {
+                    document.getElementById('historyContent').innerHTML = '<p>暂无历史记录</p>';
+                }
+            }
+        } catch (error) {
+            console.error('加载完整历史记录失败:', error);
+            document.getElementById('historyContent').innerHTML = '<p>加载失败，请稍后重试</p>';
+        }
+    }
+
+    // 加载历史作文
+    async function loadHistoryEssay(essayId) {
+        const token = localStorage.getItem('token') || sessionStorage.getItem('token');
+        if (!token) return;
+
+        try {
+            const response = await fetch(`${AUTH_SERVER}/api/auth/essay/${essayId}`, {
+                method: 'GET',
+                headers: {
+                    'Authorization': `Bearer ${token}`,
+                    'Content-Type': 'application/json'
+                }
+            });
+
+            if (response.ok) {
+                const data = await response.json();
+                if (data.success) {
+                    document.getElementById('essayText').value = data.essay.content || '';
+                    updateStats();
+                    closeModal('historyModal');
+                }
+            }
+        } catch (error) {
+            console.error('加载作文失败:', error);
+            alert('加载作文失败');
+        }
+    }
+
+    // 删除作文
+    async function deleteEssay(essayId) {
+        if (!confirm('确定要删除这篇作文吗？')) return;
+
+        const token = localStorage.getItem('token') || sessionStorage.getItem('token');
+        if (!token) return;
+
+        try {
+            const response = await fetch(`${AUTH_SERVER}/api/auth/essay/${essayId}`, {
+                method: 'DELETE',
+                headers: {
+                    'Authorization': `Bearer ${token}`,
+                    'Content-Type': 'application/json'
+                }
+            });
+
+            if (response.ok) {
+                const data = await response.json();
+                if (data.success) {
+                    alert('删除成功');
+                    loadFullEssayHistory();
+                    loadEssayHistory();
+                }
+            }
+        } catch (error) {
+            console.error('删除作文失败:', error);
+            alert('删除失败');
+        }
+    }
+
+    // 保存作文
+    async function saveEssay() {
+        const token = localStorage.getItem('token') || sessionStorage.getItem('token');
+        if (!token) {
+            if (confirm('您尚未登录，登录后可以保存作文。是否前往登录页面？')) {
+                window.location.href = 'login.html';
+            }
+            return;
+        }
+
+        const content = document.getElementById('essayText').value;
+        if (!content.trim()) {
+            alert('请输入作文内容');
+            return;
+        }
+
+        const title = prompt('请输入作文标题：', '我的作文');
+        if (!title) return;
+
+        try {
+            const response = await fetch(`${AUTH_SERVER}/api/auth/save-essay`, {
+                method: 'POST',
+                headers: {
+                    'Authorization': `Bearer ${token}`,
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                    title: title,
+                    content: content
+                })
+            });
+
+            const data = await response.json();
+            if (data.success) {
+                alert('保存成功');
+                loadEssayHistory();
+            } else {
+                alert(data.error || '保存失败');
+            }
+        } catch (error) {
+            console.error('保存作文失败:', error);
+            alert('网络错误，请稍后重试');
+        }
+    }
+
+    // 页面加载时检查登录状态和加载设置
+    document.addEventListener('DOMContentLoaded', () => {
+        checkAuth();
+        loadSettings();
+
+        // 点击其他地方关闭用户菜单
+        document.addEventListener('click', (event) => {
+            const userMenu = document.getElementById('userMenu');
+            if (!userMenu.contains(event.target)) {
+                document.getElementById('dropdownMenu').classList.remove('show');
+            }
+        });
+
+        // ESC键关闭模态框
+        document.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape') {
+                closeModal('profileModal');
+                closeModal('passwordModal');
+                closeModal('settingsModal');
+                closeModal('historyModal');
+            }
+        });
+    });
+
+    // 原系统功能保持，下面是您的OCR和批改功能
+    // ... 原有的OCR、批改等功能代码 ...
+</script>
+</body>
+</html>

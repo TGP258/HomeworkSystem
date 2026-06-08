@@ -1,0 +1,85 @@
+{
+  "classes": [
+    {
+      "id": "1776420272736",
+      "name": "三年级一班",
+      "teacherId": "1777946402455",
+      "teacherName": "陈九",
+      "classCode": "CLS001",
+      "students": [
+        { "studentId": "20210001", "name": "张三" },
+        { "studentId": "20210002", "name": "李四" }
+      ],
+      "createdAt": "2026-05-01T10:00:00.000Z"
+    },
+    {
+      "id": "1777946429777",
+      "name": "三年级六班",
+      "teacherId": "1777946402455",
+      "teacherName": "陈九",
+      "classCode": "CLS002",
+      "students": [
+        { "studentId": "20210003", "name": "王五" },
+        { "studentId": "20210008", "name": "吴十" }
+      ],
+      "createdAt": "2026-05-01T10:00:00.000Z"
+    },
+    {
+      "id": "1777946552221",
+      "name": "三年级三班",
+      "teacherId": "1777946525052",
+      "teacherName": "张雨",
+      "classCode": "CLS003",
+      "students": [
+        { "studentId": "20210002", "name": "李四" },
+        { "studentId": "20210007", "name": "周九" }
+      ],
+      "createdAt": "2026-05-01T10:00:00.000Z"
+    },
+    {
+      "id": "1777958448454",
+      "name": "教学班",
+      "teacherId": "1776420233899",
+      "teacherName": "李从和",
+      "classCode": "CLS004",
+      "students": [
+        { "studentId": "20210005", "name": "钱七" }
+      ],
+      "createdAt": "2026-05-01T10:00:00.000Z"
+    },
+    {
+      "id": "1777958546267",
+      "name": "三年级五班",
+      "teacherId": "1776420233899",
+      "teacherName": "李从和",
+      "classCode": "CLS005",
+      "students": [
+        { "studentId": "20210004", "name": "赵六" }
+      ],
+      "createdAt": "2026-05-01T10:00:00.000Z"
+    },
+    {
+      "id": "1777957183554",
+      "name": "体育班",
+      "teacherId": "1777946642585",
+      "teacherName": "吴梦",
+      "classCode": "CLS006",
+      "students": [
+        { "studentId": "20210006", "name": "孙八" }
+      ],
+      "createdAt": "2026-05-01T10:00:00.000Z"
+    },
+    {
+      "id": "1777910829608",
+      "name": "书法班",
+      "teacherId": "1777946402455",
+      "teacherName": "陈九",
+      "classCode": "CLS007",
+      "students": [
+        { "studentId": "20210001", "name": "张三" },
+        { "studentId": "20210008", "name": "吴十" }
+      ],
+      "createdAt": "2026-05-01T10:00:00.000Z"
+    }
+  ]
+}
